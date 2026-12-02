@@ -1026,4 +1026,44 @@ test('Product Grid Responsive Layout & Single-Item Consistency Suite', async () 
   assert.match(styleCss, /\.products-grid\s+\.product-image-wrap\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/, '.products-grid .product-image-wrap must preserve a consistent 4:3 aspect ratio');
 });
 
+test('Storefront UI/UX Refinements: Price Formatting, Images, Alignment, Floating Cart & Hover States', async () => {
+  const fs = await import('fs');
+  const path = await import('path');
+
+  const scriptJs = fs.readFileSync(path.join(__dirname, '../../script.js'), 'utf8');
+  const styleCss = fs.readFileSync(path.join(__dirname, '../../style.css'), 'utf8');
+  const checkoutHtml = fs.readFileSync(path.join(__dirname, '../../checkout.html'), 'utf8');
+  const adminHtml = fs.readFileSync(path.join(__dirname, '../../admin-dashboard.html'), 'utf8');
+  const { products } = require('../../src/products.js');
+
+  // 1. Price formatting: single authoritative formatPrice using toLocaleString, no .toFixed(2) price shadow
+  const formatPriceDefs = scriptJs.match(/function\s+formatPrice\s*\(/g) || [];
+  assert.equal(formatPriceDefs.length, 1, 'script.js must have exactly one formatPrice definition');
+  assert.match(scriptJs, /function\s+formatPrice\s*\([^)]*\)\s*\{[^}]*toLocaleString\(/, 'formatPrice must use toLocaleString()');
+  assert.doesNotMatch(scriptJs, /\.toFixed\(2\)/, 'script.js must not use raw .toFixed(2) for currency formatting');
+  assert.match(checkoutHtml, /toLocaleString\(/, 'checkout.html must format totals with toLocaleString()');
+  assert.match(adminHtml, /toLocaleString\(/, 'admin-dashboard.html must format revenue and totals with toLocaleString()');
+
+  // 2. Product images: verified local photos for iPhone 15 Pro, iPhone 13 Midnight Blue, and Galaxy S24 Ultra
+  const iphone15 = products.find(p => p.id === 'PHO001');
+  const iphone13 = products.find(p => p.id === 'PHO002');
+  const s24Ultra = products.find(p => p.id === 'PHO003');
+  assert.ok(iphone15 && fs.existsSync(path.join(__dirname, '../../', iphone15.images[0])), 'iPhone 15 Pro primary image must exist on disk');
+  assert.ok(iphone13 && fs.existsSync(path.join(__dirname, '../../', iphone13.images[0])), 'iPhone 13 Midnight Blue primary image must exist on disk');
+  assert.ok(s24Ultra && fs.existsSync(path.join(__dirname, '../../', s24Ultra.images[0])), 'Galaxy S24 Ultra primary image must exist on disk');
+
+  // 3. Filter bar & product grid alignment: identical 1200px max-width and 1.5rem horizontal padding
+  assert.match(styleCss, /\.products-header-inner\s*\{[^}]*max-width:\s*1200px/, '.products-header-inner must share 1200px max-width');
+  assert.match(styleCss, /\.products-header-inner\s*\{[^}]*padding:\s*0\s+1\.5rem/, '.products-header-inner must share 1.5rem horizontal padding with .products-grid');
+
+  // 4. Redundant desktop floating cart button hidden while top navbar is visible
+  assert.match(styleCss, /@media screen and \(min-width:\s*769px\)\s*\{\s*\.floating-cart-btn:not\(\.navbar-out-of-view\)/, 'Desktop CSS must hide floating cart when navbar is visible');
+  assert.match(scriptJs, /setupFloatingCartVisibility\(\)/, 'script.js must initialize navbar visibility tracking for floating cart');
+
+  // 5. Softened hover states & zero invalid border-color shorthand token bugs
+  assert.doesNotMatch(styleCss, /border-color:\s*var\(--border-/, 'style.css must not pass border shorthand variables to border-color');
+  assert.match(styleCss, /\.product-card:hover\s*\{[^}]*border-color:\s*var\(--color-accent-border-soft\)/, '.product-card:hover must use subtle light orange border tint');
+});
+
+
 

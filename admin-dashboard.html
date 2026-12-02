@@ -358,7 +358,7 @@
           const pendingOrders = typeof stats.pendingOrders === 'number' ? stats.pendingOrders : (Number(stats.pendingOrders) || 0);
           
           document.getElementById('total-orders').textContent = totalOrders;
-          document.getElementById('total-revenue').textContent = `GH₵${totalRevenue.toFixed(2)}`;
+          document.getElementById('total-revenue').textContent = `GH₵ ${totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
           document.getElementById('pending-orders').textContent = pendingOrders;
         }
 
@@ -621,7 +621,7 @@
         const itemsText = (order.items || []).map(item => `${escapeHtml(item.name)} (x${item.quantity})`).join(', ');
         const orderIdDisplay = order._id ? order._id.slice(-6) : 'N/A';
         const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A';
-        const formattedTotal = (Number(order.total) || 0).toFixed(2);
+        const formattedTotal = (Number(order.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         
         if (tbody) {
           const row = document.createElement('tr');
@@ -635,7 +635,7 @@
               </div>
             </td>
             <td data-label="Items" class="items-cell">${itemsText}</td>
-            <td data-label="Total" class="tabular-nums">GH₵${formattedTotal}</td>
+            <td data-label="Total" class="tabular-nums">GH₵ ${formattedTotal}</td>
             <td data-label="Status">
               <select class="status-select" data-order-id="${escapeHtml(order._id)}" aria-label="Order status">
                 <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
@@ -710,7 +710,7 @@
       const itemsListHtml = (order.items || []).map(item => `
         <div class="modal-item-entry">
           <span>${escapeHtml(item.name)} &times; ${item.quantity}</span>
-          <span class="tabular-nums">GH₵${((item.price || 0) * (item.quantity || 1)).toFixed(2)}</span>
+          <span class="tabular-nums">GH₵ ${((Number(item.price) || 0) * (Number(item.quantity) || 1)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
         </div>
       `).join('');
 
@@ -745,7 +745,7 @@
         </div>
         <div class="modal-total-row">
           <span>Total:</span>
-          <span class="tabular-nums">GH₵${(Number(order.total) || 0).toFixed(2)}</span>
+          <span class="tabular-nums">GH₵ ${(Number(order.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
         </div>
       `;
 

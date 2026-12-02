@@ -190,21 +190,76 @@ function hideProcessingState() {
 // FLOATING CART BUTTON FUNCTIONS
 // ========================================
 
-function showFloatingCart() {
+let isDesktopNavbarVisible = true;
+
+function isDesktopViewport() {
+  return window.matchMedia ? window.matchMedia('(min-width: 769px)').matches : window.innerWidth >= 769;
+}
+
+function syncFloatingCartVisibility(triggerPulse = false) {
   const floatingBtn = document.getElementById('floating-cart-btn');
   if (!floatingBtn) return;
-  floatingBtn.classList.add('show', 'pulse');
-  
-  // Remove pulse animation after 3 seconds
-  setTimeout(() => {
-    if (floatingBtn) floatingBtn.classList.remove('pulse');
-  }, 3000);
+
+  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+  const desktop = isDesktopViewport();
+  const shouldHideForNavbar = desktop && isDesktopNavbarVisible;
+
+  floatingBtn.classList.toggle('navbar-out-of-view', !isDesktopNavbarVisible);
+
+  if (totalItems > 0 && !shouldHideForNavbar) {
+    floatingBtn.classList.add('show');
+    floatingBtn.setAttribute('aria-hidden', 'false');
+    if (triggerPulse) {
+      floatingBtn.classList.add('pulse');
+      setTimeout(() => {
+        if (floatingBtn) floatingBtn.classList.remove('pulse');
+      }, 3000);
+    }
+  } else {
+    floatingBtn.classList.remove('show', 'pulse');
+    floatingBtn.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function setupFloatingCartVisibility() {
+  const navbar = document.querySelector('header.navbar');
+  const evaluateNavbar = () => {
+    if (!navbar) {
+      isDesktopNavbarVisible = false;
+    } else {
+      const rect = navbar.getBoundingClientRect();
+      const style = window.getComputedStyle(navbar);
+      isDesktopNavbarVisible = style.display !== 'none' && style.visibility !== 'hidden' && rect.bottom > 0 && rect.top < window.innerHeight;
+    }
+    syncFloatingCartVisibility(false);
+  };
+
+  if (navbar && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        isDesktopNavbarVisible = entry.isIntersecting;
+      });
+      syncFloatingCartVisibility(false);
+    }, { threshold: 0.05 });
+    observer.observe(navbar);
+  }
+
+  window.addEventListener('scroll', () => {
+    window.requestAnimationFrame(evaluateNavbar);
+  }, { passive: true });
+  window.addEventListener('resize', evaluateNavbar, { passive: true });
+  evaluateNavbar();
+}
+
+function showFloatingCart() {
+  syncFloatingCartVisibility(true);
 }
 
 function hideFloatingCart() {
   const floatingBtn = document.getElementById('floating-cart-btn');
   if (!floatingBtn) return;
   floatingBtn.classList.remove('show', 'pulse');
+  floatingBtn.setAttribute('aria-hidden', 'true');
 }
 
 function updateFloatingCartCount() {
@@ -212,10 +267,10 @@ function updateFloatingCartCount() {
   if (!floatingCount) return;
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
   floatingCount.textContent = totalItems;
-  
-  // Show/hide floating cart based on cart contents
+
+  // Show/hide floating cart based on cart contents and desktop navbar visibility
   if (totalItems > 0) {
-    showFloatingCart();
+    syncFloatingCartVisibility(true);
   } else {
     hideFloatingCart();
   }
@@ -1699,6 +1754,7 @@ window.addEventListener('DOMContentLoaded', () => {
   // Load cart respecting 14-day rolling TTL envelope and initialize cart UI
   loadCartFromStorage();
   updateCartUI();
+  setupFloatingCartVisibility();
   updateFloatingCartCount();
 
   // Clean up legacy offline/static host fallbacks
@@ -1870,10 +1926,7 @@ function getCartElements() {
   };
 }
 
-// Helper function to format price
-function formatPrice(price) {
-  return `GH₵ ${price.toFixed(2)}`;
-}
+// formatPrice(price) is defined at top-level using toLocaleString() with comma separators
 
 // ========================================
 // CUSTOMER WISHLIST MANAGEMENT
@@ -1992,10 +2045,10 @@ function renderWishlistModal() {
     <div class="wishlist-items-grid">
       ${list.map(item => `
         <div class="wishlist-item-card" data-id="${escapeHtml(item.id || '')}">
-          <img src="${escapeHtml(item.image || 'https://via.placeholder.com/150')}" alt="${escapeHtml(item.name || 'Saved Item')}" class="wishlist-thumb" />
+          <img src="${escapeHtml(item.image || 'src/assets/product1.jpg')}" alt="${escapeHtml(item.name || 'Saved Item')}" class="wishlist-thumb" onerror="this.onerror=null;this.src='src/assets/product1.jpg';" />
           <div class="wishlist-info">
             <h4 class="wishlist-name">${escapeHtml(item.name || 'Saved Item')}</h4>
-            <div class="wishlist-price">${escapeHtml(item.currency || 'GH₵')} ${(Number(item.price) || 0).toFixed(2)}</div>
+            <div class="wishlist-price">${formatPrice(item.price)}</div>
           </div>
           <div class="wishlist-item-actions">
             <button type="button" class="btn-wishlist-add-cart" data-id="${escapeHtml(item.id || '')}">Add to Cart</button>
@@ -2122,7 +2175,7 @@ async function openUserOrdersModal() {
         const orderIdDisplay = escapeHtml(order._id ? String(order._id).slice(-6) : 'N/A');
         const dateStr = escapeHtml(order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'Recent');
         const status = escapeHtml(order.status || 'Pending');
-        const total = (Number(order.total) || 0).toFixed(2);
+        const formattedOrderTotal = formatPrice(order.total);
         const items = Array.isArray(order.items) ? order.items : [];
         const safeAddress = escapeHtml(order.address || 'Standard Delivery');
 
@@ -2139,7 +2192,7 @@ async function openUserOrdersModal() {
               ${items.map(it => `
                 <div class="customer-order-item-row">
                   <span>${escapeHtml(it.name || 'Item')} &times; ${Number(it.quantity) || 1}</span>
-                  <span class="tabular-nums">GH₵ ${((Number(it.price) || 0) * (Number(it.quantity) || 1)).toFixed(2)}</span>
+                  <span class="tabular-nums">${formatPrice((Number(it.price) || 0) * (Number(it.quantity) || 1))}</span>
                 </div>
               `).join('')}
             </div>
@@ -2148,7 +2201,7 @@ async function openUserOrdersModal() {
                 <small>📍 Delivery to: ${safeAddress}</small>
               </div>
               <div class="customer-order-total">
-                Total: <strong>GH₵ ${total}</strong>
+                Total: <strong>${formattedOrderTotal}</strong>
               </div>
             </div>
           </div>
@@ -3048,6 +3101,10 @@ function openProductDetailModal(productOrId) {
   const nextBtn = document.getElementById('modal-gallery-next');
 
   if (mainImg) {
+    mainImg.onerror = () => {
+      mainImg.onerror = null;
+      mainImg.src = 'src/assets/product1.jpg';
+    };
     mainImg.src = activeModalImages[0];
     mainImg.alt = `${product.name} primary angle`;
     mainImg.style.opacity = '1';
@@ -3112,7 +3169,7 @@ function openProductDetailModal(productOrId) {
       thumbBtn.className = `product-modal-thumb-btn ${idx === 0 ? 'active' : ''}`;
       thumbBtn.setAttribute('data-index', String(idx));
       thumbBtn.setAttribute('aria-label', `View image angle ${idx + 1}`);
-      thumbBtn.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(product.name)} thumbnail ${idx + 1}" loading="lazy" />`;
+      thumbBtn.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(product.name)} thumbnail ${idx + 1}" loading="lazy" onerror="this.onerror=null;this.src='src/assets/product1.jpg';" />`;
       thumbBtn.addEventListener('click', () => {
         setModalImageByIndex(idx);
       });

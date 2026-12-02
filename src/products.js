@@ -24,9 +24,9 @@ const products = [
     currency: "GH₵",
     stock: 9,
     images: [
-      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=450&fit=crop"
+      "src/assets/images/iphone_15_pro_titanium.jpg",
+      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=450&fit=crop",
+      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&h=450&fit=crop"
     ],
     description: "Forged in aerospace-grade titanium with the breakthrough A17 Pro 3nm chip, customizable Action button, next-generation portraits with Focus and Depth Control, and USB-C with USB 3 speeds. Officially verified for Ghana 5G cellular networks.",
     specifications: {
@@ -88,9 +88,9 @@ const products = [
     currency: "GH₵",
     stock: 14,
     images: [
-      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&h=450&fit=crop",
+      "src/assets/images/iphone_13_midnight_blue.jpg",
       "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&h=450&fit=crop"
     ],
     description: "The superstar all-rounder: Powered by Apple A15 Bionic for blazing performance and stellar efficiency. Features vibrant Super Retina XDR OLED, Cinematic mode 1080p video with rack focus, durable Ceramic Shield glass, and all-day battery life.",
     specifications: {
@@ -153,9 +153,9 @@ const products = [
     currency: "GH₵",
     stock: 8,
     images: [
-      "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&h=450&fit=crop",
+      "src/assets/images/samsung_s24_ultra_black.jpg",
       "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=450&fit=crop"
     ],
     description: "The pinnacle of mobile intelligence: Powered by Snapdragon 8 Gen 3 for Galaxy and built-in Galaxy AI (Circle to Search, Live Call Translation, Note Assist). Features 200MP camera with 100x Space Zoom, integrated low-latency S Pen, and flat Corning Gorilla Armor anti-reflective display.",
     specifications: {
@@ -218,8 +218,8 @@ const products = [
     stock: 20,
     images: [
       "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=450&fit=crop",
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=450&fit=crop"
     ],
     description: "Premium metal craftsmanship meets high-speed 5G. Featuring metal flat frame with Key Island design, vivid 120Hz Super AMOLED display with Vision Booster, 50MP OIS camera with big-pixel nightography, Samsung Knox Vault security, and 2-day battery life.",
     specifications: {

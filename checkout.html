@@ -503,12 +503,13 @@
         return;
       }
       cart.forEach(item => {
+        const lineTotal = (Number(item.price) || 0) * (Number(item.quantity) || 1);
         const li = document.createElement('li');
-        li.textContent = `${item.name} x${item.quantity} - GH₵${(item.price * item.quantity).toFixed(2)}`;
+        li.textContent = `${item.name} x${item.quantity} - GH₵ ${lineTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         list.appendChild(li);
-        total += item.price * item.quantity;
+        total += lineTotal;
       });
-      totalEl.textContent = total.toFixed(2);
+      totalEl.textContent = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('place-order-btn').disabled = false;
     }
 
