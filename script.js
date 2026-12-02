@@ -28,22 +28,23 @@ let cart = [];  // Initialize cart as an empty array
 // ========================================
 
 let toastTimeout = null;
-let toastProgressInterval = null;
+let toastProgressRaf = null;
 let toastRemainingTime = 0;
 let toastTotalTime = 0;
+let toastLastTick = 0;
 let isToastPaused = false;
 
 function getToastIcon(type) {
   switch (type) {
     case 'success':
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
     case 'error':
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
     case 'warning':
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
     case 'info':
     default:
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
   }
 }
 
@@ -54,37 +55,48 @@ function dismissToast() {
     clearTimeout(toastTimeout);
     toastTimeout = null;
   }
-  if (toastProgressInterval) {
-    clearInterval(toastProgressInterval);
-    toastProgressInterval = null;
+  if (toastProgressRaf) {
+    cancelAnimationFrame(toastProgressRaf);
+    toastProgressRaf = null;
   }
-  toast.classList.remove('show');
+  isToastPaused = false;
+  toast.classList.remove('show', 'is-paused');
 }
 
 function showToast(message, type = 'success', action = null, duration = 3500) {
   const toast = document.getElementById('toast');
   if (!toast) return;
 
-  // Clear any existing active timer
-  if (toastTimeout) clearTimeout(toastTimeout);
-  if (toastProgressInterval) clearInterval(toastProgressInterval);
+  // Clear any existing active timer/animation
+  if (toastTimeout) {
+    clearTimeout(toastTimeout);
+    toastTimeout = null;
+  }
+  if (toastProgressRaf) {
+    cancelAnimationFrame(toastProgressRaf);
+    toastProgressRaf = null;
+  }
 
   // Extend duration slightly if an action button is present so the user can comfortably click
-  const totalDuration = action ? Math.max(duration, 4500) : duration;
+  const totalDuration = action && action.text ? Math.max(duration, 4500) : duration;
   toastTotalTime = totalDuration;
   toastRemainingTime = totalDuration;
   isToastPaused = false;
 
   const typeTitles = {
-    success: 'Success',
+    success: 'Done',
     error: 'Attention',
     warning: 'Notice',
-    info: 'Information'
+    info: 'Update'
   };
+
+  const titleText = action && action.title ? action.title : (typeTitles[type] || 'Notice');
+  const safeMessage = escapeHtml(message);
+  const messageClass = action && action.singleLine ? 'toast-message toast-message-single' : 'toast-message';
 
   const actionHtml = action && action.text ? `
     <button class="toast-action-btn" type="button" id="toast-action-btn">
-      ${action.text}
+      ${escapeHtml(action.text)}
     </button>
   ` : '';
 
@@ -95,8 +107,8 @@ function showToast(message, type = 'success', action = null, duration = 3500) {
         ${getToastIcon(type)}
       </div>
       <div class="toast-content">
-        <span class="toast-title">${typeTitles[type] || 'Notice'}</span>
-        <div class="toast-message">${message}</div>
+        <span class="toast-title">${escapeHtml(titleText)}</span>
+        <div class="${messageClass}" title="${safeMessage}">${safeMessage}</div>
       </div>
       ${actionHtml}
       <button class="toast-close-btn" type="button" aria-label="Dismiss notification" id="toast-close-btn">
@@ -137,39 +149,60 @@ function showToast(message, type = 'success', action = null, duration = 3500) {
     dismissToast();
   };
 
-  // Pause timer on hover, resume on mouse leave
-  toast.onmouseenter = () => {
-    isToastPaused = true;
+  // Pause auto-dismiss timer & progress bar cleanly on hover or keyboard focus
+  const setPaused = (paused) => {
+    isToastPaused = paused;
+    toast.classList.toggle('is-paused', paused);
+    if (!paused) {
+      toastLastTick = performance.now();
+    }
   };
-  toast.onmouseleave = () => {
-    isToastPaused = false;
+
+  toast.onmouseenter = () => setPaused(true);
+  toast.onmouseleave = () => setPaused(false);
+  toast.onfocusin = () => setPaused(true);
+  toast.onfocusout = (e) => {
+    if (!toast.contains(e.relatedTarget) && !toast.matches(':hover')) {
+      setPaused(false);
+    }
   };
 
   // Trigger entrance transition
   requestAnimationFrame(() => {
     toast.classList.add('show');
+    if (toast.matches(':hover')) {
+      setPaused(true);
+    }
   });
 
-  // Animated progress bar countdown
+  // Smooth 60fps progress bar countdown that freezes immediately when hovered
   const progressBar = document.getElementById('toast-progress-bar');
   if (progressBar) {
     progressBar.style.transform = 'scaleX(1)';
   }
 
-  const intervalStep = 25;
-  toastProgressInterval = setInterval(() => {
-    if (isToastPaused) return;
+  toastLastTick = performance.now();
 
-    toastRemainingTime -= intervalStep;
-    if (toastRemainingTime <= 0) {
-      clearInterval(toastProgressInterval);
-      toastProgressInterval = null;
-      dismissToast();
-    } else if (progressBar) {
-      const progressFraction = Math.max(0, toastRemainingTime / toastTotalTime);
-      progressBar.style.transform = `scaleX(${progressFraction})`;
+  const tickToastProgress = (now) => {
+    if (!isToastPaused) {
+      const delta = Math.max(0, Math.min(now - toastLastTick, 100));
+      toastRemainingTime -= delta;
+      if (toastRemainingTime <= 0) {
+        toastProgressRaf = null;
+        if (progressBar) progressBar.style.transform = 'scaleX(0)';
+        dismissToast();
+        return;
+      }
+      if (progressBar) {
+        const progressFraction = Math.max(0, toastRemainingTime / toastTotalTime);
+        progressBar.style.transform = `scaleX(${progressFraction})`;
+      }
     }
-  }, intervalStep);
+    toastLastTick = now;
+    toastProgressRaf = requestAnimationFrame(tickToastProgress);
+  };
+
+  toastProgressRaf = requestAnimationFrame(tickToastProgress);
 }
 
 // ========================================
@@ -302,9 +335,11 @@ function addToCart(productOrId, quantityToAdd = 1) {
     updateCartUI();
     updateFloatingCartCount(); // Update floating cart
     hideProcessingState();
-    const qtyPrefix = qty > 1 ? `${qty}x ` : '';
-    showToast(`${qtyPrefix}${product.name} added to cart`, 'success', {
+    const qtyPrefix = qty > 1 ? `${qty}× ` : '';
+    showToast(`${qtyPrefix}${product.name}`, 'success', {
+      title: 'Added to cart',
       text: 'View Cart',
+      singleLine: true,
       onClick: () => {
         if (typeof toggleCartView === 'function') toggleCartView();
       }
