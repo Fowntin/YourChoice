@@ -1656,6 +1656,12 @@ function renderSubcategoryFilters(categoryId) {
     };
     track.appendChild(btn);
   });
+
+  // Reset horizontal position and refresh desktop scroll arrows/fades
+  track.scrollLeft = 0;
+  if (typeof window.updateSubcategoryOverflowState === 'function') {
+    window.requestAnimationFrame(window.updateSubcategoryOverflowState);
+  }
 }
 
 function setupCategoryFilter() {
@@ -1813,6 +1819,127 @@ function setupCategoryNavOverflow() {
   updateOverflowState();
 }
 
+// Subcategory bar: desktop arrow controls, dynamic edge fades, and click-and-drag scrolling
+function setupSubcategoryScroll() {
+  const scrollWrap = document.getElementById('subcategory-scroll-wrap');
+  const track = document.getElementById('subcategory-filter');
+  const leftBtn = document.getElementById('subcategory-scroll-left');
+  const rightBtn = document.getElementById('subcategory-scroll-right');
+  if (!scrollWrap || !track) return;
+
+  const updateSubcategoryOverflowState = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const isScrollable = maxScroll > 4;
+    const hasLeft = isScrollable && track.scrollLeft > 4;
+    const hasRight = isScrollable && (maxScroll - track.scrollLeft > 4);
+
+    scrollWrap.classList.toggle('is-scrollable', isScrollable);
+    scrollWrap.classList.toggle('has-overflow-left', hasLeft);
+    scrollWrap.classList.toggle('has-overflow-right', hasRight);
+
+    if (leftBtn) {
+      leftBtn.tabIndex = hasLeft ? 0 : -1;
+      leftBtn.setAttribute('aria-hidden', hasLeft ? 'false' : 'true');
+    }
+    if (rightBtn) {
+      rightBtn.tabIndex = hasRight ? 0 : -1;
+      rightBtn.setAttribute('aria-hidden', hasRight ? 'false' : 'true');
+    }
+  };
+
+  window.updateSubcategoryOverflowState = updateSubcategoryOverflowState;
+
+  if (leftBtn) {
+    leftBtn.addEventListener('click', () => {
+      const step = Math.max(180, Math.round(track.clientWidth * 0.65));
+      track.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+  }
+
+  if (rightBtn) {
+    rightBtn.addEventListener('click', () => {
+      const step = Math.max(180, Math.round(track.clientWidth * 0.65));
+      track.scrollBy({ left: step, behavior: 'smooth' });
+    });
+  }
+
+  // Desktop mouse click-and-drag horizontal scrolling with >5px click suppression
+  let isMouseDown = false;
+  let hasDragged = false;
+  let suppressNextClick = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  track.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    if (track.scrollWidth <= track.clientWidth + 4) return;
+    isMouseDown = true;
+    hasDragged = false;
+    startX = e.clientX;
+    startScrollLeft = track.scrollLeft;
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isMouseDown) return;
+    const deltaX = e.clientX - startX;
+    if (!hasDragged && Math.abs(deltaX) > 5) {
+      hasDragged = true;
+      track.classList.add('is-dragging');
+    }
+    if (hasDragged) {
+      e.preventDefault();
+      track.scrollLeft = startScrollLeft - deltaX;
+    }
+  });
+
+  const endMouseDrag = () => {
+    if (!isMouseDown) return;
+    isMouseDown = false;
+    track.classList.remove('is-dragging');
+    if (hasDragged) {
+      suppressNextClick = true;
+      window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 0);
+    }
+    hasDragged = false;
+  };
+
+  window.addEventListener('mouseup', endMouseDrag);
+  window.addEventListener('blur', endMouseDrag);
+
+  // Capture-phase click guard prevents pill selection immediately after dragging > 5px
+  track.addEventListener('click', (e) => {
+    if (suppressNextClick) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressNextClick = false;
+    }
+  }, true);
+
+  track.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+  });
+
+  track.addEventListener('scroll', () => {
+    window.requestAnimationFrame(updateSubcategoryOverflowState);
+  }, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => {
+      window.requestAnimationFrame(updateSubcategoryOverflowState);
+    });
+    ro.observe(scrollWrap);
+    ro.observe(track);
+  }
+
+  window.addEventListener('resize', () => {
+    window.requestAnimationFrame(updateSubcategoryOverflowState);
+  }, { passive: true });
+
+  updateSubcategoryOverflowState();
+}
+
 // ========================================
 // INITIALIZATION
 // ========================================
@@ -1827,6 +1954,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setupFloatingCartVisibility();
   updateFloatingCartCount();
   setupCategoryNavOverflow();
+  setupSubcategoryScroll();
 
   // Clean up legacy offline/static host fallbacks
   try {
@@ -3183,6 +3311,19 @@ function openProductDetailModal(productOrId) {
 
   if (badgesOverlay) {
     let badgeHtml = '';
+    const isOnSale = Boolean(
+      product.isOnSale ||
+      (product.originalPrice && product.originalPrice > product.price) ||
+      (product.discount && product.discount > 0)
+    );
+    const discountPct = product.discount || (
+      product.originalPrice && product.originalPrice > product.price
+        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+        : 0
+    );
+    if (isOnSale && discountPct > 0) {
+      badgeHtml += `<span class="discount">-${discountPct}%</span>`;
+    }
     if (product.isTrending) {
       badgeHtml += `<span class="trending-badge">🔥 Trending</span>`;
     }

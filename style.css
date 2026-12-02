@@ -8469,21 +8469,33 @@ body {
   z-index: 25;
   width: 38px;
   height: 38px;
+  padding: 0;
+  line-height: 0;
   border-radius: 50%;
-  background: #f1f5f9;
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid #cbd5e1;
-  color: #475569;
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.18s ease;
   touch-action: manipulation;
 }
 
+.product-modal-close svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .product-modal-close:hover {
-  background: #e2e8f0;
+  background: #f1f5f9;
+  border-color: #94a3b8;
   color: #0f172a;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
   transform: rotate(90deg);
 }
 
@@ -8548,13 +8560,41 @@ body {
 
 .product-modal-badge-overlay {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 12px;
+  left: 12px;
+  right: 12px;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 2;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 6;
   pointer-events: none;
+}
+
+.product-modal-badge-overlay .trending-badge,
+.product-modal-badge-overlay .discount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.14);
+}
+
+.product-modal-badge-overlay .trending-badge {
+  background-color: var(--color-accent, #d9480f);
+}
+
+.product-modal-badge-overlay .discount {
+  background-color: var(--color-error, #b91c1c);
 }
 
 /* Carousel Swipe Dots Indicator */
@@ -9203,9 +9243,17 @@ body {
   .product-modal-close {
     top: 10px;
     right: 12px;
-    width: 32px;
-    height: 32px;
-    background: #f1f5f9;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  }
+
+  .product-modal-close svg {
+    width: 17px;
+    height: 17px;
   }
 
   .product-modal-grid {
@@ -9337,20 +9385,136 @@ body {
   flex-shrink: 0;
 }
 
+.subcategory-scroll-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.subcategory-scroll-wrap::before,
+.subcategory-scroll-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.subcategory-scroll-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, #ffffff 42%, rgba(255, 255, 255, 0));
+}
+
+.subcategory-scroll-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, #ffffff 42%, rgba(255, 255, 255, 0));
+}
+
+.subcategory-scroll-wrap.has-overflow-left::before,
+.subcategory-scroll-wrap.has-overflow-right::after {
+  opacity: 1;
+}
+
+.subcategory-scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-medium, #cfc9c0);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--color-text-secondary, #27272a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.subcategory-scroll-btn:hover {
+  background: #ffffff;
+  border-color: var(--color-accent-border-soft, rgba(217, 72, 15, 0.35));
+  color: var(--color-accent, #d9480f);
+  box-shadow: 0 3px 10px rgba(28, 25, 23, 0.16);
+}
+
+.subcategory-scroll-btn:focus-visible {
+  outline: 2px solid var(--color-accent, #d9480f);
+  outline-offset: 2px;
+}
+
+.subcategory-scroll-left {
+  left: 2px;
+}
+
+.subcategory-scroll-right {
+  right: 2px;
+}
+
+.subcategory-scroll-wrap.has-overflow-left .subcategory-scroll-left,
+.subcategory-scroll-wrap.has-overflow-right .subcategory-scroll-right {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .subcategory-track {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   overflow-x: auto;
+  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 0.2rem 0.25rem;
   flex: 1;
   min-width: 0;
+  width: 100%;
 }
 
 .subcategory-track::-webkit-scrollbar {
   display: none;
+}
+
+@media screen and (min-width: 768px) {
+  .subcategory-scroll-wrap.is-scrollable .subcategory-track {
+    cursor: grab;
+  }
+
+  .subcategory-track.is-dragging,
+  .subcategory-track.is-dragging .subfilter-btn {
+    cursor: grabbing;
+  }
+
+  .subcategory-track.is-dragging {
+    scroll-behavior: auto;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Keep mobile & coarse-pointer touch swiping clean without overlay arrows */
+@media screen and (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .subcategory-scroll-btn {
+    display: none !important;
+  }
+
+  .subcategory-scroll-wrap::before,
+  .subcategory-scroll-wrap::after {
+    width: 16px;
+  }
 }
 
 .subfilter-btn {

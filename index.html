@@ -269,8 +269,16 @@
             <span class="subcategory-lead-icon" aria-hidden="true">🏷️</span>
             <span class="subcategory-lead-text" id="subcategory-lead-text">Brand / Filter:</span>
           </div>
-          <div class="subcategory-track" id="subcategory-filter">
-            <!-- Dynamically populated subcategory buttons -->
+          <div class="subcategory-scroll-wrap" id="subcategory-scroll-wrap">
+            <button type="button" class="subcategory-scroll-btn subcategory-scroll-left" id="subcategory-scroll-left" aria-label="Scroll subcategories left" aria-hidden="true" tabindex="-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="subcategory-track" id="subcategory-filter">
+              <!-- Dynamically populated subcategory buttons -->
+            </div>
+            <button type="button" class="subcategory-scroll-btn subcategory-scroll-right" id="subcategory-scroll-right" aria-label="Scroll subcategories right" aria-hidden="true" tabindex="-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -793,9 +801,9 @@
     </div>
 
     <button type="button" id="close-product-modal-btn" class="product-modal-close" onclick="closeProductDetailModal()" aria-label="Close product details">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="18" x2="18" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </button>
 
