@@ -1743,6 +1743,49 @@ function setupStickyCategoryNav() {
   updateStuckState();
 }
 
+// Category nav overflow detection & smooth horizontal scroll arrow controls
+function setupCategoryNavOverflow() {
+  const wrap = document.getElementById('category-nav-scroll-wrap');
+  const nav = document.getElementById('category-segmented-nav');
+  const leftBtn = document.getElementById('category-scroll-left');
+  const rightBtn = document.getElementById('category-scroll-right');
+  if (!wrap || !nav) return;
+
+  const updateOverflowState = () => {
+    const maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
+    const hasLeft = nav.scrollLeft > 4;
+    const hasRight = maxScroll - nav.scrollLeft > 4;
+    wrap.classList.toggle('has-overflow-left', hasLeft);
+    wrap.classList.toggle('has-overflow-right', hasRight);
+    if (leftBtn) leftBtn.tabIndex = hasLeft ? 0 : -1;
+    if (rightBtn) rightBtn.tabIndex = hasRight ? 0 : -1;
+  };
+
+  if (leftBtn) {
+    leftBtn.addEventListener('click', () => {
+      nav.scrollBy({ left: -220, behavior: 'smooth' });
+    });
+  }
+  if (rightBtn) {
+    rightBtn.addEventListener('click', () => {
+      nav.scrollBy({ left: 220, behavior: 'smooth' });
+    });
+  }
+
+  nav.addEventListener('scroll', () => {
+    window.requestAnimationFrame(updateOverflowState);
+  }, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(updateOverflowState);
+    ro.observe(nav);
+    const track = document.getElementById('category-filter');
+    if (track) ro.observe(track);
+  }
+  window.addEventListener('resize', updateOverflowState, { passive: true });
+  updateOverflowState();
+}
+
 // ========================================
 // INITIALIZATION
 // ========================================
@@ -1756,6 +1799,7 @@ window.addEventListener('DOMContentLoaded', () => {
   updateCartUI();
   setupFloatingCartVisibility();
   updateFloatingCartCount();
+  setupCategoryNavOverflow();
 
   // Clean up legacy offline/static host fallbacks
   try {

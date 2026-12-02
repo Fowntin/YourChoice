@@ -242,18 +242,26 @@
             <h2>Explore Products</h2>
             <span class="products-count-badge" id="products-count-badge">Loading items...</span>
           </div>
-          <nav class="category-segmented-nav" aria-label="Product categories">
-            <div class="segmented-track" id="category-filter">
-              <button class="filter-btn active" data-category="all">All</button>
-              <button class="filter-btn" data-category="smartphones">Smartphones</button>
-              <button class="filter-btn" data-category="computers">Computers</button>
-              <button class="filter-btn" data-category="accessories">Accessories</button>
-              <button class="filter-btn" data-category="cables-power">Cables & Power</button>
-              <button class="filter-btn" data-category="pc-components">PC Components</button>
-              <button class="filter-btn" data-category="bags-protection">Bags & Protection</button>
-              <button class="filter-btn" data-category="networking">Networking</button>
-            </div>
-          </nav>
+          <div class="category-nav-scroll-wrap" id="category-nav-scroll-wrap">
+            <button type="button" class="category-scroll-btn category-scroll-left" id="category-scroll-left" aria-label="Scroll categories left" tabindex="-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <nav class="category-segmented-nav" id="category-segmented-nav" aria-label="Product categories">
+              <div class="segmented-track" id="category-filter">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="smartphones">Smartphones</button>
+                <button class="filter-btn" data-category="computers">Computers</button>
+                <button class="filter-btn" data-category="accessories">Accessories</button>
+                <button class="filter-btn" data-category="cables-power">Cables & Power</button>
+                <button class="filter-btn" data-category="pc-components">PC Components</button>
+                <button class="filter-btn" data-category="bags-protection">Bags & Protection</button>
+                <button class="filter-btn" data-category="networking">Networking</button>
+              </div>
+            </nav>
+            <button type="button" class="category-scroll-btn category-scroll-right" id="category-scroll-right" aria-label="Scroll categories right" tabindex="-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
         </div>
         <!-- Subcategory / Brand Segmented Filter Bar (Clean secondary row beneath main category nav) -->
         <div class="subcategory-segmented-wrap" id="subcategory-segmented-wrap" style="display: none;" aria-label="Brand & model filters">

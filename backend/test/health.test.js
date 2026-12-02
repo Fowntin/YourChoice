@@ -1052,9 +1052,11 @@ test('Storefront UI/UX Refinements: Price Formatting, Images, Alignment, Floatin
   assert.ok(iphone13 && fs.existsSync(path.join(__dirname, '../../', iphone13.images[0])), 'iPhone 13 Midnight Blue primary image must exist on disk');
   assert.ok(s24Ultra && fs.existsSync(path.join(__dirname, '../../', s24Ultra.images[0])), 'Galaxy S24 Ultra primary image must exist on disk');
 
-  // 3. Filter bar & product grid alignment: identical 1200px max-width and 1.5rem horizontal padding
-  assert.match(styleCss, /\.products-header-inner\s*\{[^}]*max-width:\s*1200px/, '.products-header-inner must share 1200px max-width');
-  assert.match(styleCss, /\.products-header-inner\s*\{[^}]*padding:\s*0\s+1\.5rem/, '.products-header-inner must share 1.5rem horizontal padding with .products-grid');
+  // 3. Filter bar & product grid alignment: flush 1200px container, matching card radius, and overflow controls
+  assert.match(styleCss, /\.products-header-sticky\s*\{[^}]*max-width:\s*1200px/, '.products-header-sticky must share 1200px max-width with .products-grid');
+  assert.match(styleCss, /\.products-header-sticky\s*\{[^}]*padding:\s*1\.5rem\s+1\.5rem\s+0/, '.products-header-sticky must share 1.5rem horizontal padding with .products-grid');
+  assert.match(styleCss, /\.products-header-inner\s*\{[^}]*border-radius:\s*var\(--radius-lg\)/, '.products-header-inner must match .product-card rounded corners');
+  assert.match(scriptJs, /setupCategoryNavOverflow\(\)/, 'script.js must initialize category tab overflow controls');
 
   // 4. Redundant desktop floating cart button hidden while top navbar is visible
   assert.match(styleCss, /@media screen and \(min-width:\s*769px\)\s*\{\s*\.floating-cart-btn:not\(\.navbar-out-of-view\)/, 'Desktop CSS must hide floating cart when navbar is visible');
