@@ -1003,3 +1003,27 @@ test('Client Universal Config Script & HTML Integration Verification', async () 
   assert.doesNotMatch(configContent, /setCustomBackendUrl/, 'config.js must not expose mutable setCustomBackendUrl method');
 });
 
+test('Product Grid Responsive Layout & Single-Item Consistency Suite', async () => {
+  const fs = await import('fs');
+  const path = await import('path');
+
+  const styleCss = fs.readFileSync(path.join(__dirname, '../../style.css'), 'utf8');
+
+  // 1. Ensure .products-grid never uses auto-fit (which stretches single filtered items to 100% width)
+  const productsGridBlocks = styleCss.match(/\.products-grid\s*\{[^}]*\}/g) || [];
+  assert.ok(productsGridBlocks.length > 0, 'style.css must define .products-grid rules');
+  for (const block of productsGridBlocks) {
+    assert.doesNotMatch(block, /auto-fit/i, '.products-grid must not use auto-fit');
+  }
+
+  // 2. Verify fixed responsive column definitions (3 cols desktop, 2 cols tablet, 1 col mobile)
+  assert.match(styleCss, /\.products-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/, 'Desktop .products-grid must use fixed 3-column tracks');
+  assert.match(styleCss, /\.products-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/, 'Tablet .products-grid must use fixed 2-column tracks');
+  assert.match(styleCss, /\.products-grid\s*\{[^}]*grid-template-columns:\s*repeat\(1,\s*minmax\(0,\s*1fr\)\)/, 'Mobile .products-grid must use fixed 1-column tracks');
+
+  // 3. Verify top-aligned row packing and consistent 4:3 image aspect ratio
+  assert.match(styleCss, /\.products-grid\s*\{[^}]*align-content:\s*start/, '.products-grid must pack rows from the top so single rows do not stretch vertically');
+  assert.match(styleCss, /\.products-grid\s+\.product-image-wrap\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/, '.products-grid .product-image-wrap must preserve a consistent 4:3 aspect ratio');
+});
+
+
