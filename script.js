@@ -1714,32 +1714,59 @@ function setupStickyCategoryNav() {
   const navbar = document.querySelector('.navbar');
   if (!stickyHeader) return;
 
+  let observer = null;
+  let lastNavHeight = 0;
+
+  const getNavbarHeight = () => {
+    if (!navbar) return 64;
+    const rect = navbar.getBoundingClientRect();
+    return Math.floor(rect.height || navbar.offsetHeight || 64);
+  };
+
+  const syncNavbarOffset = () => {
+    const navHeight = getNavbarHeight();
+    if (navHeight !== lastNavHeight) {
+      lastNavHeight = navHeight;
+      document.documentElement.style.setProperty('--navbar-height', `${navHeight}px`);
+      if (sentinel && 'IntersectionObserver' in window) {
+        if (observer) observer.disconnect();
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const isStuck = !entry.isIntersecting && entry.boundingClientRect.top <= navHeight + 1;
+            stickyHeader.classList.toggle('is-stuck', isStuck);
+          });
+        }, {
+          rootMargin: `-${navHeight}px 0px 0px 0px`,
+          threshold: [0, 1]
+        });
+        observer.observe(sentinel);
+      }
+    }
+    return navHeight;
+  };
+
   const updateStuckState = () => {
-    const navHeight = navbar ? navbar.offsetHeight : 64;
+    const navHeight = syncNavbarOffset();
     const headerRect = stickyHeader.getBoundingClientRect();
     const isStuck = headerRect.top <= navHeight + 2;
     stickyHeader.classList.toggle('is-stuck', isStuck);
   };
 
-  if (sentinel && 'IntersectionObserver' in window) {
-    const navHeight = navbar ? navbar.offsetHeight : 64;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const isStuck = !entry.isIntersecting && entry.boundingClientRect.top < navHeight;
-        stickyHeader.classList.toggle('is-stuck', isStuck);
-      });
-    }, {
-      rootMargin: `-${navHeight}px 0px 0px 0px`,
-      threshold: [0, 1]
+  if (navbar && 'ResizeObserver' in window) {
+    const navResizeObserver = new ResizeObserver(() => {
+      window.requestAnimationFrame(updateStuckState);
     });
-    observer.observe(sentinel);
+    navResizeObserver.observe(navbar);
   }
 
   window.addEventListener('scroll', () => {
     window.requestAnimationFrame(updateStuckState);
   }, { passive: true });
 
-  window.addEventListener('resize', updateStuckState, { passive: true });
+  window.addEventListener('resize', () => {
+    window.requestAnimationFrame(updateStuckState);
+  }, { passive: true });
+
   updateStuckState();
 }
 
