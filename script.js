@@ -1383,24 +1383,24 @@ function createProductCard(product) {
   card.setAttribute('aria-label', `View specifications and manufacturing details for ${product.name}`);
 
   card.innerHTML = `
-    <div class="product-card-header">
-      <div class="product-badges">${badges}</div>
+    <div class="product-image-wrap">
+      <img src="${product.images && product.images[0] ? product.images[0] : 'src/assets/product1.jpg'}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.insertAdjacentHTML('afterend','<div class=\\'product-image-fallback\\'><svg width=\\'36\\' height=\\'36\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.7\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'><rect width=\\'14\\' height=\\'20\\' x=\\'5\\' y=\\'2\\' rx=\\'2\\' ry=\\'2\\'/><path d=\\'M12 18h.01\\'/></svg><span>${escapeHtml(product.brand || product.name)}</span></div>');this.remove();" />
+      ${badges ? `<div class="product-badges">${badges}</div>` : ''}
       <button type="button" class="wishlist-btn ${inWishlist ? 'active' : ''}" data-product-id="${product.id}" aria-label="${inWishlist ? 'Remove from wishlist' : 'Save to wishlist'}">
         ${getWishlistHeartSvg()}
       </button>
-    </div>
-    <div class="product-image-wrap">
-      <img src="${product.images && product.images[0] ? product.images[0] : 'src/assets/product1.jpg'}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'product-image-fallback\\'><svg width=\\'36\\' height=\\'36\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.7\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'><rect width=\\'14\\' height=\\'20\\' x=\\'5\\' y=\\'2\\' rx=\\'2\\' ry=\\'2\\'/><path d=\\'M12 18h.01\\'/></svg><span>${escapeHtml(product.brand || product.name)}</span></div>';" />
     </div>
     <div class="product-card-body">
       ${brandLabel}
       <h3>${escapeHtml(product.name)}</h3>
       ${featuresDisplay}
       <div class="product-price-row">${priceDisplay}</div>
-      ${stockInfo}
-      <div class="product-view-details-hint" aria-hidden="true">
-        <span>View specs &amp; brand details</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      <div class="product-meta-row">
+        ${stockInfo}
+        <div class="product-view-details-hint" aria-hidden="true">
+          <span>View specs &amp; brand details</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
       </div>
     </div>
     <button type="button" class="add-to-cart-btn" data-product-id="${product.id}">
