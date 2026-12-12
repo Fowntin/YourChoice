@@ -223,10 +223,25 @@ function hideProcessingState() {
 // FLOATING CART BUTTON FUNCTIONS
 // ========================================
 
-let isDesktopNavbarVisible = true;
+let isHeaderCartVisible = true;
 
-function isDesktopViewport() {
-  return window.matchMedia ? window.matchMedia('(min-width: 769px)').matches : window.innerWidth >= 769;
+function isHeaderCartButtonVisible() {
+  const navbar = document.querySelector('header.navbar');
+  if (!navbar) return false;
+  const navStyle = window.getComputedStyle(navbar);
+  const navRect = navbar.getBoundingClientRect();
+  if (navStyle.display === 'none' || navStyle.visibility === 'hidden' || navRect.bottom <= 0 || navRect.top >= window.innerHeight) {
+    return false;
+  }
+
+  const desktopCart = document.getElementById('nav-cart-btn');
+  const mobileCart = document.getElementById('mobile-cart-trigger');
+  return [desktopCart, mobileCart].some((el) => {
+    if (!el) return false;
+    const style = window.getComputedStyle(el);
+    const rect = el.getBoundingClientRect();
+    return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+  });
 }
 
 function syncFloatingCartVisibility(triggerPulse = false) {
@@ -234,10 +249,9 @@ function syncFloatingCartVisibility(triggerPulse = false) {
   if (!floatingBtn) return;
 
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-  const desktop = isDesktopViewport();
-  const shouldHideForNavbar = desktop && isDesktopNavbarVisible;
+  const shouldHideForNavbar = isHeaderCartVisible;
 
-  floatingBtn.classList.toggle('navbar-out-of-view', !isDesktopNavbarVisible);
+  floatingBtn.classList.toggle('navbar-out-of-view', !isHeaderCartVisible);
 
   if (totalItems > 0 && !shouldHideForNavbar) {
     floatingBtn.classList.add('show');
@@ -257,22 +271,13 @@ function syncFloatingCartVisibility(triggerPulse = false) {
 function setupFloatingCartVisibility() {
   const navbar = document.querySelector('header.navbar');
   const evaluateNavbar = () => {
-    if (!navbar) {
-      isDesktopNavbarVisible = false;
-    } else {
-      const rect = navbar.getBoundingClientRect();
-      const style = window.getComputedStyle(navbar);
-      isDesktopNavbarVisible = style.display !== 'none' && style.visibility !== 'hidden' && rect.bottom > 0 && rect.top < window.innerHeight;
-    }
+    isHeaderCartVisible = isHeaderCartButtonVisible();
     syncFloatingCartVisibility(false);
   };
 
   if (navbar && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        isDesktopNavbarVisible = entry.isIntersecting;
-      });
-      syncFloatingCartVisibility(false);
+    const observer = new IntersectionObserver(() => {
+      evaluateNavbar();
     }, { threshold: 0.05 });
     observer.observe(navbar);
   }
@@ -1711,8 +1716,12 @@ function setupCategoryFilter() {
       filterButtons.forEach(btn => btn.classList.remove('active'));
       button.classList.add('active');
 
-      // Auto-scroll active pill into horizontal center view in segmented track
-      if (typeof button.scrollIntoView === 'function') {
+      // Horizontally center active pill inside category track without triggering competing vertical scrolls
+      const categoryNav = document.getElementById('category-segmented-nav');
+      if (categoryNav && typeof categoryNav.scrollTo === 'function') {
+        const targetScrollLeft = button.offsetLeft - (categoryNav.clientWidth / 2) + (button.offsetWidth / 2);
+        categoryNav.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: 'smooth' });
+      } else if (typeof button.scrollIntoView === 'function') {
         button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
 
@@ -3105,14 +3114,16 @@ function closeFaqModal() {
 
 function selectCategoryFromFooter(category) {
   const categoryAliases = {
+    'all': 'all',
     'smartphones': 'smartphones',
+    'computers': 'computers',
     'laptops': 'computers',
+    'accessories': 'accessories',
     'audio': 'accessories',
-    'pc-components': 'pc-components',
     'cables-power': 'cables-power',
+    'pc-components': 'pc-components',
     'bags-protection': 'bags-protection',
-    'networking': 'networking',
-    'all': 'all'
+    'networking': 'networking'
   };
   const targetCategory = categoryAliases[category] || category;
   const btn = document.querySelector(`.filter-btn[data-category="${targetCategory}"]`) || document.querySelector(`.filter-btn[data-category="${category}"]`);
