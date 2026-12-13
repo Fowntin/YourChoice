@@ -3418,21 +3418,27 @@ function openProductDetailModal(productOrId) {
     }
   }
 
-  // Horizontal Thumbnail Track (never wraps, auto-scrolls to center)
+  // Horizontal Thumbnail Track (only displayed when multiple images exist)
   if (thumbsContainer) {
     thumbsContainer.innerHTML = '';
-    activeModalImages.forEach((imgSrc, idx) => {
-      const thumbBtn = document.createElement('button');
-      thumbBtn.type = 'button';
-      thumbBtn.className = `product-modal-thumb-btn ${idx === 0 ? 'active' : ''}`;
-      thumbBtn.setAttribute('data-index', String(idx));
-      thumbBtn.setAttribute('aria-label', `View image angle ${idx + 1}`);
-      thumbBtn.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(product.name)} thumbnail ${idx + 1}" loading="lazy" onerror="this.onerror=null;this.src='src/assets/product1.jpg';" />`;
-      thumbBtn.addEventListener('click', () => {
-        setModalImageByIndex(idx);
+    const thumbsWrapper = thumbsContainer.parentElement;
+    if (activeModalImages.length > 1) {
+      if (thumbsWrapper) thumbsWrapper.style.display = 'block';
+      activeModalImages.forEach((imgSrc, idx) => {
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = `product-modal-thumb-btn ${idx === 0 ? 'active' : ''}`;
+        thumbBtn.setAttribute('data-index', String(idx));
+        thumbBtn.setAttribute('aria-label', `View image angle ${idx + 1}`);
+        thumbBtn.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(product.name)} thumbnail ${idx + 1}" loading="lazy" onerror="this.onerror=null;this.src='src/assets/product1.jpg';" />`;
+        thumbBtn.addEventListener('click', () => {
+          setModalImageByIndex(idx);
+        });
+        thumbsContainer.appendChild(thumbBtn);
       });
-      thumbsContainer.appendChild(thumbBtn);
-    });
+    } else if (thumbsWrapper) {
+      thumbsWrapper.style.display = 'none';
+    }
   }
 
   // Bind Touch Swipe Gestures to the Hero Image Wrap

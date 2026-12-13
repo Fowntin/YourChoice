@@ -24,9 +24,7 @@ const products = [
     currency: "GH₵",
     stock: 9,
     images: [
-      "src/assets/images/iphone_15_pro_titanium.jpg",
-      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&h=450&fit=crop"
+      "src/assets/images/iphone_15_pro_titanium.jpg"
     ],
     description: "Forged in aerospace-grade titanium with the breakthrough A17 Pro 3nm chip, customizable Action button, next-generation portraits with Focus and Depth Control, and USB-C with USB 3 speeds. Officially verified for Ghana 5G cellular networks.",
     specifications: {
@@ -88,9 +86,7 @@ const products = [
     currency: "GH₵",
     stock: 14,
     images: [
-      "src/assets/images/iphone_13_midnight_blue.jpg",
-      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&h=450&fit=crop"
+      "src/assets/images/iphone_13_midnight_blue.jpg"
     ],
     description: "The superstar all-rounder: Powered by Apple A15 Bionic for blazing performance and stellar efficiency. Features vibrant Super Retina XDR OLED, Cinematic mode 1080p video with rack focus, durable Ceramic Shield glass, and all-day battery life.",
     specifications: {
@@ -153,9 +149,7 @@ const products = [
     currency: "GH₵",
     stock: 8,
     images: [
-      "src/assets/images/samsung_s24_ultra_black.jpg",
-      "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=450&fit=crop"
+      "src/assets/images/samsung_s24_ultra_black.jpg"
     ],
     description: "The pinnacle of mobile intelligence: Powered by Snapdragon 8 Gen 3 for Galaxy and built-in Galaxy AI (Circle to Search, Live Call Translation, Note Assist). Features 200MP camera with 100x Space Zoom, integrated low-latency S Pen, and flat Corning Gorilla Armor anti-reflective display.",
     specifications: {
@@ -217,9 +211,7 @@ const products = [
     currency: "GH₵",
     stock: 20,
     images: [
-      "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&h=450&fit=crop"
     ],
     description: "Premium metal craftsmanship meets high-speed 5G. Featuring metal flat frame with Key Island design, vivid 120Hz Super AMOLED display with Vision Booster, 50MP OIS camera with big-pixel nightography, Samsung Knox Vault security, and 2-day battery life.",
     specifications: {
@@ -283,9 +275,7 @@ const products = [
     currency: "GH₵",
     stock: 16,
     images: [
-      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=450&fit=crop"
     ],
     description: "Professional imaging pioneer: Equipped with flagship Sony IMX890 50MP OIS sensor, 50MP eye-tracking autofocus selfie, MediaTek Dimensity 8200 Ultimate 5G flagship chipset, massive 512GB internal storage, fluid 144Hz 1.5K AMOLED display, and blazing 70W Ultra Charge.",
     specifications: {
@@ -349,9 +339,7 @@ const products = [
     currency: "GH₵",
     stock: 25,
     images: [
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=450&fit=crop"
     ],
     description: "The undisputed value champion: Armed with 108MP ultra-sensing main camera with 3x lossless zoom, MediaTek Helio G99 6nm gaming processor, massive 256GB storage, smooth 120Hz IPS display with Dynamic Port notifications, stereo dual speakers with DTS sound, and 5000mAh battery with 33W fast charging.",
     specifications: {
@@ -421,9 +409,7 @@ const products = [
     currency: "GH₵",
     stock: 15,
     images: [
-      "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&h=450&fit=crop"
     ],
     description: "Perfect for students and daily productivity with reliable 11th Gen Intel performance, long-lasting battery life, and crystal-clear FHD anti-glare display. Ideal for assignments, university research, and multimedia projects.",
     specifications: {
@@ -484,9 +470,7 @@ const products = [
     currency: "GH₵",
     stock: 8,
     images: [
-      "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=450&fit=crop"
     ],
     description: "Professional enterprise-grade business laptop built for executives and power users. Featuring fingerprint reader security, robust aluminum lid finish, backlit keyboard, and high-speed multi-tasking.",
     specifications: {
@@ -546,9 +530,7 @@ const products = [
     currency: "GH₵",
     stock: 5,
     images: [
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop"
     ],
     description: "Armed for battle: High-performance military-grade gaming rig powered by AMD Ryzen 7 and NVIDIA GeForce RTX 3060 graphics. Features fluid 144Hz IPS display, RGB gaming keyboard, and self-cleaning anti-dust cooling.",
     specifications: {
@@ -613,9 +595,7 @@ const products = [
     currency: "GH₵",
     stock: 25,
     images: [
-      "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1547119957-637f8679db1e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1586210579191-33b45e38fa2c?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&h=450&fit=crop"
     ],
     description: "Sleek 3-sided borderless design delivers an expansive viewing experience. Features vivid IPS panel technology, AMD FreeSync smooth refresh, Flicker Free eye protection, and HDMI connectivity.",
     specifications: {
@@ -676,9 +656,7 @@ const products = [
     currency: "GH₵",
     stock: 12,
     images: [
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1551645120-d70bfe84c826?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop"
     ],
     description: "Total gaming immersion: 27-inch UltraGear gaming monitor featuring lightning-fast 144Hz refresh rate, 1ms MBR response time, HDR10 color fidelity, and NVIDIA G-SYNC / AMD FreeSync Premium compatibility.",
     specifications: {
@@ -742,9 +720,7 @@ const products = [
     currency: "GH₵",
     stock: 40,
     images: [
-      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&h=450&fit=crop"
     ],
     description: "The world's most trusted wireless combo. Enjoy reliable 2.4GHz lag-free wireless connection up to 10 meters, spill-resistant keyboard design, 8 multimedia hotkeys, and extended battery life.",
     specifications: {
@@ -802,9 +778,7 @@ const products = [
     currency: "GH₵",
     stock: 35,
     images: [
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop"
     ],
     description: "High-airflow laptop chiller engineered for Ghana's tropical climate. Features 5 ultra-quiet fans (1 large central 120mm fan + 4 auxiliary 70mm fans), dynamic RGB edge lighting, and 3 ergonomic height settings.",
     specifications: {
@@ -861,9 +835,7 @@ const products = [
     currency: "GH₵",
     stock: 28,
     images: [
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=450&fit=crop"
     ],
     description: "Pro-level studio audio immersion for gamers and music producers. Featuring 53mm neodymium dynamic audio drivers, detachable noise-canceling condenser microphone, 7.1 virtual surround sound, and memory foam ear pads.",
     specifications: {
@@ -927,9 +899,7 @@ const products = [
     currency: "GH₵",
     stock: 50,
     images: [
-      "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&h=450&fit=crop"
     ],
     description: "All-in-one charging solution: High-efficiency 65W universal laptop charger bundled with 8 interchangeable barrel tips compatible with HP, Dell, Lenovo, Acer, ASUS, and Toshiba laptops. Built-in MultiProtect surge and heat sensors.",
     specifications: {
@@ -1047,9 +1017,7 @@ const products = [
     currency: "GH₵",
     stock: 30,
     images: [
-      "https://images.unsplash.com/photo-1562976540-1502c2145186?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1562976540-1502c2145186?w=600&h=450&fit=crop"
     ],
     description: "Instantly supercharge your laptop's multi-tasking speed. Genuine Kingston ValueRAM standard 8GB 3200MHz DDR4 Non-ECC memory module engineered and 100% factory-tested to JEDEC industry specifications.",
     specifications: {
@@ -1105,9 +1073,7 @@ const products = [
     currency: "GH₵",
     stock: 20,
     images: [
-      "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=450&fit=crop",
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=450&fit=crop"
+      "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&h=450&fit=crop"
     ],
     description: "The gold standard of SATA SSDs: Unleash peak SATA performance up to 560MB/s sequential read speeds. Powered by Samsung 6th Gen V-NAND and MKX controller, offering unbeatable reliability for everyday computing and heavy workflows.",
     specifications: {
