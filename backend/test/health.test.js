@@ -1021,9 +1021,10 @@ test('Product Grid Responsive Layout & Single-Item Consistency Suite', async () 
   assert.match(styleCss, /\.products-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/, 'Tablet .products-grid must use fixed 2-column tracks');
   assert.match(styleCss, /\.products-grid\s*\{[^}]*grid-template-columns:\s*repeat\(1,\s*minmax\(0,\s*1fr\)\)/, 'Mobile .products-grid must use fixed 1-column tracks');
 
-  // 3. Verify top-aligned row packing and consistent 4:3 image aspect ratio
+  // 3. Verify top-aligned row packing and consistent responsive image container height (~190px desktop/tablet, ~170px mobile)
   assert.match(styleCss, /\.products-grid\s*\{[^}]*align-content:\s*start/, '.products-grid must pack rows from the top so single rows do not stretch vertically');
-  assert.match(styleCss, /\.products-grid\s+\.product-image-wrap\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/, '.products-grid .product-image-wrap must preserve a consistent 4:3 aspect ratio');
+  assert.match(styleCss, /\.products-grid\s+\.product-image-wrap\s*\{[^}]*height:\s*190px/, '.products-grid .product-image-wrap must define consistent 190px height on tablet/desktop');
+  assert.match(styleCss, /\.products-grid\s+\.product-image-wrap[^}]*height:\s*170px/, 'Mobile .products-grid .product-image-wrap must define consistent 170px height');
 });
 
 test('Storefront UI/UX Refinements: Price Formatting, Images, Alignment, Floating Cart & Hover States', async () => {
